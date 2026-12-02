@@ -3,7 +3,6 @@ import './App.css'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import { Route, Routes } from 'react-router-dom'
-import { initialJobs } from './data/initialJobs'
 
 // Import pages
 import Dashboard from './pages/Dashboard'
@@ -15,7 +14,6 @@ import Settings from './pages/Settings'
 const App = () => {
   const [darkMode, setDarkMode] = useState(false)
   const [globalSearch, setGlobalSearch] = useState('')
-  const [jobs, setJobs] = useState(initialJobs)
 
   return (
     <div className={`app-layout ${darkMode ? 'dark' : ''}`}>
@@ -34,7 +32,7 @@ const App = () => {
         {/* Dynamic Page Content controlled by React Router */}
         <main className="page-content">
           <Routes>
-            <Route path='/' element={<Dashboard jobs={jobs} />} />
+            <Route path='/' element={<Dashboard />} />
             <Route path='/applications' element={<Applications />} />
             <Route path='/add' element={<AddApplication />} />
             <Route path='/statistics' element={<Statistics />} />

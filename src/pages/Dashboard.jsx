@@ -1,17 +1,11 @@
 import { Link } from "react-router-dom";
-import {
-  Briefcase,
-  CalendarCheck,
-  Award,
-  XCircle,
-  Plus,
-  ArrowRight,
-  MoreHorizontal,
-} from "lucide-react";
+import { useJobs } from "../context/JobsContext";
+import { Briefcase, CalendarCheck, Award, XCircle, Plus, ArrowRight, MoreHorizontal } from "lucide-react";
 import StatusBadge from "../components/StatusBadge";
 import "./Dashboard.css";
 
-function Dashboard({ jobs }) {
+function Dashboard() {
+  const { jobs } = useJobs()
   // Dynamically calculate counts from the jobs array!
   const totalCount = jobs.length;
   const interviewCount = jobs.filter(
