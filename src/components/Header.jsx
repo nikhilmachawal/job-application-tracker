@@ -1,12 +1,35 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, Sun, Moon, User, Settings, LogOut } from 'lucide-react';
-import './Header.css'
+import './Header.css';
 
 function Header({ darkMode, setDarkMode, globalSearch, setGlobalSearch }) {
-  // Local state just for opening/closing the profile menu
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const menuRef = useRef(null);
+
+  // Close profile dropdown when clicking anywhere outside menuRef
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setIsProfileOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Update search text and jump to /applications if typing from another page
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    setGlobalSearch(value);
+
+    if (value.trim() !== '' && location.pathname !== '/applications') {
+      navigate('/applications');
+    }
+  };
 
   return (
     <header className="top-header">
@@ -14,10 +37,12 @@ function Header({ darkMode, setDarkMode, globalSearch, setGlobalSearch }) {
       <div className="header-search">
         <Search size={18} className="search-icon" />
         <input
+          id="global-search"
+          name="globalSearch"
           type="text"
           placeholder="Search applications..."
           value={globalSearch}
-          onChange={(e) => setGlobalSearch(e.target.value)}
+          onChange={handleSearchChange}
         />
       </div>
 
@@ -32,8 +57,8 @@ function Header({ darkMode, setDarkMode, globalSearch, setGlobalSearch }) {
           <Moon size={16} className={darkMode ? 'active-moon' : 'muted-icon'} />
         </button>
 
-        {/* Avatar Wrapper with Dropdown */}
-        <div className="profile-menu-container">
+        {/* Attach menuRef here so clicks on the button OR inside the dropdown count as "inside" */}
+        <div className="profile-menu-container" ref={menuRef}>
           <button
             className="user-avatar"
             onClick={() => setIsProfileOpen(!isProfileOpen)}
@@ -42,7 +67,6 @@ function Header({ darkMode, setDarkMode, globalSearch, setGlobalSearch }) {
             U
           </button>
 
-          {/* Conditional Rendering: Only show dropdown when isProfileOpen is true */}
           {isProfileOpen && (
             <div className="profile-dropdown">
               <div className="dropdown-user-info">

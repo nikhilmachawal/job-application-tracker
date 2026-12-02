@@ -33,10 +33,10 @@ const App = () => {
         <main className="page-content">
           <Routes>
             <Route path='/' element={<Dashboard />} />
-            <Route path='/applications' element={<Applications />} />
+            <Route path='/applications' element={<Applications globalSearch={globalSearch} setGlobalSearch={setGlobalSearch} />} />
             <Route path='/add' element={<AddApplication />} />
             <Route path='/statistics' element={<Statistics />} />
-            <Route path='/settings' element={<Settings />} />
+            <Route path='/settings' element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />} />
           </Routes>
         </main>
       </div>

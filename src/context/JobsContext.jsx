@@ -26,11 +26,15 @@ export function JobsProvider({ children }) {
         setJobs((prevJobs) => prevJobs.filter((job) => job.id !== id))
     }
 
+    const updateJob = (updatedJob) => {
+        setJobs((prevJobs) =>
+          prevJobs.map((job) => (job.id === updatedJob.id ? updatedJob : job))
+        )
+      }
+
     const updateJobStatus = (id, newStatus) => {
         setJobs((prevJobs) => 
-            prevJobs.map((job) => 
-                job.id === id ? { ...job, status: newStatus } : job
-            )
+            prevJobs.map((job) => job.id === id ? { ...job, status: newStatus } : job)
         )
     }
 
@@ -39,9 +43,14 @@ export function JobsProvider({ children }) {
         localStorage.setItem("jobTracker_jobs", JSON.stringify(initialJobs))
     }
 
+    const clearJobs = () => {
+        setJobs([]);
+        localStorage.setItem("jobTracker_jobs", JSON.stringify([]));
+    }
+
     return (
         <JobsContext.Provider 
-            value={{ jobs, addJob, deleteJob, updateJobStatus, resetJobs }}
+            value={{ jobs, addJob, deleteJob, updateJob, updateJobStatus, resetJobs, clearJobs }}
         >
             {children}
         </JobsContext.Provider>
